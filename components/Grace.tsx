@@ -1,0 +1,52 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ScrollScene } from "./ScrollScene";
+import { products } from "@/lib/site";
+
+const at = (n: number) => ({ "--at": n }) as CSSProperties;
+
+/**
+ * The Voice family, told as you scroll: G, R, A, C, E rise one at a time and
+ * spell GRACE. Each letter takes a turn in the spotlight; live products glow lime.
+ */
+export function Grace() {
+  return (
+    <ScrollScene mode="sticky" id="products" className="grace" steps={{ scale: 5.6, offset: -0.2, max: 4 }}>
+      <div className="grace-stage">
+        <div className="wrap">
+          <div className="grace-head">
+            <p className="eyebrow">The Voice family</p>
+            <h2 className="h2">One voice agent for every industry.</h2>
+          </div>
+
+          <div className="grace-row" aria-hidden>
+            {products.map((p, i) => (
+              <span key={p.name} className={`grace-letter${p.href ? " live" : ""}`} style={at(i)}>
+                {p.name.slice(-1)}
+              </span>
+            ))}
+          </div>
+          <div className="grace-beam" aria-hidden />
+
+          <ul className="grace-labels">
+            {products.map((p, i) => (
+              <li key={p.name} className={`grace-label${p.href ? " live" : ""}${i === products.length - 1 ? " last" : ""}`} style={at(i)}>
+                <p className="grace-sector">{p.sector}</p>
+                <h3 className="grace-name">{p.name}</h3>
+                <p className="grace-aud">{p.audience}</p>
+                {p.href ? (
+                  <Link href={p.href} className="grace-cta">
+                    <span className="live-dot" aria-hidden />Explore {p.name} <ArrowRight size={15} aria-hidden />
+                  </Link>
+                ) : (
+                  <span className="grace-soon">Coming soon</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </ScrollScene>
+  );
+}
