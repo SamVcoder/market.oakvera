@@ -1,8 +1,10 @@
 /**
  * Newsletter sign-ups from the footer.
- * Stored through the same insert-only function as demo requests
- * (public.submit_demo_request), tagged product = "newsletter".
+ * Emailed to the team inbox and, when the database function exists, stored via
+ * public.submit_demo_request tagged product = "newsletter". Succeeds if either works.
  */
+import { notifyTeam, saveLead } from "@/lib/notify";
+
 export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,23 +22,14 @@ export async function POST(request: Request) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 200) : "";
   if (!EMAIL.test(email)) return Response.json({ error: "Please enter a valid email." }, { status: 400 });
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) {
-    console.error("[subscribe] SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY not set");
-    return Response.json({ error: "Sign-ups aren't open yet. Please try again soon." }, { status: 503 });
-  }
-
-  const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/submit_demo_request`, {
-    method: "POST",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
+  const [emailed, saved] = await Promise.all([
+    notifyTeam(`Newsletter sign-up: ${email}`, [["Email", email]], email),
+    saveLead({
       p_name: "Newsletter subscriber", p_business: "Newsletter", p_email: email,
       p_phone: "", p_locations: "", p_message: "", p_product: "newsletter",
     }),
-  });
-  if (!res.ok) {
-    console.error("[subscribe] insert failed", res.status, await res.text().catch(() => ""));
+  ]);
+  if (!emailed && !saved) {
     return Response.json({ error: "We couldn't sign you up. Please try again." }, { status: 502 });
   }
   return Response.json({ ok: true });

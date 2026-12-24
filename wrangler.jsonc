@@ -11,6 +11,9 @@
   ],
   // Keep variables set in the dashboard when deploying.
   "keep_vars": true,
+  // Form notifications. Sending is enabled on mail.oakveraai.com (root MX/SPF stay with Zoho).
+  // Locked to one recipient: the team inbox.
+  "send_email": [{ "name": "EMAIL", "destination_address": "hello@oakveraai.com" }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

@@ -1,8 +1,11 @@
 /**
  * Demo requests from the marketing site.
- * Stored in the OakVera Workspace Supabase project through the insert-only function
- * public.submit_demo_request (supabase/demo_requests.sql), using the publishable key.
+ * Emailed to the team inbox (lib/notify.ts) and, when the database function exists,
+ * also stored via public.submit_demo_request (supabase/demo_requests.sql).
+ * Succeeds if either path works.
  */
+import { notifyTeam, saveLead } from "@/lib/notify";
+
 export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -35,20 +38,23 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please fill in your name, business and a valid email." }, { status: 400 });
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) {
-    console.error("[demo-request] SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY not set");
-    return Response.json({ error: "Our booking form isn't connected yet. Please try again soon." }, { status: 503 });
-  }
-
-  const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/submit_demo_request`, {
-    method: "POST",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify(lead),
-  });
-  if (!res.ok) {
-    console.error("[demo-request] insert failed", res.status, await res.text().catch(() => ""));
+  const [emailed, saved] = await Promise.all([
+    notifyTeam(
+      `Demo request: ${lead.p_business} (${lead.p_product})`,
+      [
+        ["Name", lead.p_name],
+        ["Business", lead.p_business],
+        ["Email", lead.p_email],
+        ["Phone", lead.p_phone],
+        ["Locations", lead.p_locations],
+        ["Product", lead.p_product],
+        ["Message", lead.p_message],
+      ],
+      lead.p_email,
+    ),
+    saveLead(lead),
+  ]);
+  if (!emailed && !saved) {
     return Response.json({ error: "We couldn't send that. Please try again." }, { status: 502 });
   }
   return Response.json({ ok: true });
