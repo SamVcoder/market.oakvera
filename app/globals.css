@@ -551,10 +551,18 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
 .ov-lockup .ov-lockup-mark { position: absolute; left: 0; top: 0; }
 
 /* Home hero lockup; mark and text fade out to the right on scroll */
-.hero-lockup { position: relative; line-height: 0; margin-bottom: clamp(36px, 5vw, 64px); }
-.hero-lockup > img { display: block; height: clamp(48px, 8vw, 108px); width: auto; }
+.hero-lockup { position: relative; line-height: 0; margin-bottom: clamp(56px, 7vw, 104px); }
+.hero-lockup > img { display: block; height: clamp(60px, 10vw, 140px); width: auto; }
 /* Home headline steps back a size so the logo reads first */
 .hero-home .display { font-size: clamp(36px, 5.6vw, 80px); }
+/* Lime belongs to the logo mark and the main button; the headline echoes the white wordmark instead. */
+.hero-home .display .accent { color: #fff; }
+/* Opening: the logo arrives alone first, then the headline, text and buttons follow. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-home .hero-lockup.rise { animation-duration: 1200ms; animation-delay: 150ms; }
+  .hero-home .rise:not(.hero-lockup) { animation-delay: calc(var(--d, 0) * 120ms + 1100ms); }
+  .hero-home .hero-map { animation: rise 1000ms var(--ease-out) 1500ms both; }
+}
 .hero-lockup > .hero-lockup-mark { position: absolute; left: 0; top: 0; }
 .hero-lockup > img { will-change: opacity, transform, filter; }
 /* Home: the header logo waits until the hero lockup has faded, then sweeps in left to right */
