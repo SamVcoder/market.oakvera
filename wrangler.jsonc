@@ -4,6 +4,13 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-09",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Custom domains on oakveraai.com: Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [
+    { "pattern": "oakveraai.com", "custom_domain": true },
+    { "pattern": "www.oakveraai.com", "custom_domain": true }
+  ],
+  // Keep variables set in the dashboard when deploying.
+  "keep_vars": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
