@@ -406,6 +406,7 @@ span.rise { display: inline-block; }
 .fill { --p: 0; }
 .fill-text { font-size: clamp(30px, 4.4vw, 62px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; max-width: 22ch; text-wrap: pretty; }
 .fill-text span { opacity: clamp(0.14, calc(var(--p) * var(--n) * 1.3 - var(--i)), 1); }
+.fill-text .fill-hl { color: var(--lime); }
 .statement { padding-bottom: clamp(40px, 6vw, 72px); }
 
 /* ---------- Plans (Apple-style columns) ---------- */
@@ -531,6 +532,27 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
 .price-card .btn { margin-top: auto; align-self: stretch; justify-content: center; min-height: 48px; }
 .price-card.reveal { transition-delay: calc(var(--d, 0) * 120ms); }
 @media (max-width: 760px) { .price-pair { grid-template-columns: 1fr; } }
+/* Voice R plan rows: each row opens to show what the plan includes */
+.plan-row { border-top: 1px solid var(--sage-line); }
+.plan-row > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 16px 0; }
+.plan-row > summary::-webkit-details-marker { display: none; }
+.plan-row > summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 6px; }
+.plan-row .tier-name { display: inline-flex; align-items: center; gap: 6px; }
+.plan-chev { color: var(--ink-soft); transition: transform 250ms var(--ease-out), color 200ms ease; }
+.plan-row > summary:hover .plan-chev { color: var(--lime); }
+.plan-row[open] .plan-chev { transform: rotate(180deg); color: var(--lime); }
+.plan-row-static { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 16px 0; }
+.plan-detail { padding: 0 0 18px; font-size: 15px; color: var(--ink-soft); }
+.plan-detail p { margin: 0 0 10px; }
+.plan-detail .plan-detail-plus { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.plan-detail-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.price-tiers .plan-detail-list li { display: flex; align-items: flex-start; gap: 10px; padding: 0; border: 0; color: var(--ink); }
+.plan-detail-list svg { flex: none; margin-top: 3px; color: var(--lime); }
+.plan-detail-list em { margin-left: 8px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--sage-line); font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); vertical-align: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .plan-row[open] .plan-detail { animation: plan-open 300ms var(--ease-out); }
+  @keyframes plan-open { from { opacity: 0; transform: translateY(-4px); } }
+}
 
 /* Home hero: centered headline over a dotted world map */
 .hero-home { overflow: hidden; padding-bottom: 0; }
@@ -550,49 +572,37 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
 .ov-lockup img { display: block; height: 22px; width: auto; }
 .ov-lockup .ov-lockup-mark { position: absolute; left: 0; top: 0; }
 
-/* Home hero lockup; mark and text fade out to the right on scroll */
-.hero-lockup { position: relative; line-height: 0; margin-bottom: clamp(56px, 7vw, 104px); }
-.hero-lockup > img { display: block; height: clamp(60px, 10vw, 140px); width: auto; }
-/* Home headline steps back a size so the logo reads first */
-.hero-home { padding-top: 0; }
-.hero-home .display { font-size: clamp(30px, 4.2vw, 58px); }
-/* Lime belongs to the logo mark and the main button; the headline echoes the white wordmark instead. */
-.hero-home .display .accent { color: #fff; }
-
-/* First screen: logo alone, centred, with a scroll cue at the bottom. */
-.hero-intro { min-height: calc(100svh - 72px); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-.hero-intro .hero-lockup { margin-bottom: 0; }
-.scroll-cue { position: absolute; bottom: clamp(24px, 5vh, 48px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--mist-soft); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: opacity 300ms ease, color 200ms ease; }
-.scroll-cue:hover { color: var(--lime); }
-.scroll-cue i { display: block; width: 1px; height: 40px; background: linear-gradient(var(--forest-line), var(--forest-line)); position: relative; overflow: hidden; }
-.scroll-cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--lime); animation: cue 1800ms var(--ease-out) infinite; }
-@keyframes cue { from { transform: translateY(-14px); } to { transform: translateY(40px); } }
-html[data-logo-landed] .scroll-cue { opacity: 0; pointer-events: none; }
-.hero-copy { padding-top: clamp(24px, 6vh, 64px); }
-
+/* Home opening: the lockup sits alone in the centre, then splits left and right and fades (components/LogoIntro.tsx). */
+.logo-intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; }
+.intro-bg { position: absolute; inset: 0; background: var(--forest); }
+.intro-lockup { position: relative; line-height: 0; }
+.intro-in img { will-change: transform, opacity, filter; }
+.intro-in { position: relative; }
+.intro-in img { display: block; height: clamp(56px, 9vw, 128px); width: auto; }
+.intro-in .intro-mark { position: absolute; left: 0; top: 0; }
+.header .ov-lockup { transition: opacity 600ms ease; }
+body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-home .hero-lockup.rise { animation-duration: 1200ms; animation-delay: 150ms; }
-  .scroll-cue { animation: cue-in 800ms var(--ease-out) 1300ms both; }
-  @keyframes cue-in { from { opacity: 0; } }
+  .intro-in { animation: rise 1000ms var(--ease-out) 100ms both; }
 }
-@media (prefers-reduced-motion: reduce) { .scroll-cue i::after { animation: none; } }
-.hero-lockup > .hero-lockup-mark { position: absolute; left: 0; top: 0; }
-.hero-lockup > img { will-change: opacity, transform, filter; }
-/* Home: the header logo waits until the hero lockup has faded, then sweeps in left to right */
-html[data-fly-logo] .header .ov-lockup {
-  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 60%); mask-image: linear-gradient(to right, #000 40%, transparent 60%);
-  -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
-  -webkit-mask-position: 100% 0; mask-position: 100% 0;
-  opacity: 0; transform: translateX(-6px);
-  transition: -webkit-mask-position 700ms var(--ease-out), mask-position 700ms var(--ease-out), opacity 300ms ease, transform 600ms var(--ease-out);
-}
-html[data-logo-landed] .header .ov-lockup { -webkit-mask-position: 0 0; mask-position: 0 0; opacity: 1; transform: none; }
 
-/* ---------- GRACE: the Voice family, scroll-driven ----------
-   --p (0→1) from ScrollScene; each letter/label has --at (0→4). */
 .grace { --p: 0; height: 380vh; position: relative; background: var(--forest); }
 .grace-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden; }
 .grace-head { text-align: center; }
+.grace-skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: center bottom; pointer-events: none; user-select: none; z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 45%, transparent 100%); }
+.grace-stage > .wrap { position: relative; z-index: 1; }
+/* "More below" cue at the bottom of the first GRACE screen */
+.grace-more { position: absolute; left: 50%; bottom: clamp(20px, 4vh, 40px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none;
+  opacity: clamp(0, calc(1 - var(--p) * 14), 1); transition: opacity 200ms linear; }
+.grace-more svg { width: 26px; height: 13px; fill: none; stroke: var(--lime); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.15; }
+@media (prefers-reduced-motion: no-preference) {
+  .grace-more svg { animation: more 1600ms ease-in-out infinite; }
+  .grace-more svg:nth-child(2) { animation-delay: 200ms; }
+  .grace-more svg:nth-child(3) { animation-delay: 400ms; }
+  @keyframes more { 0%, 100% { opacity: 0.15; transform: translateY(-3px); } 40% { opacity: 1; transform: translateY(2px); } }
+}
+@media (prefers-reduced-motion: reduce) { .grace-more svg { opacity: 0.6; } }
 .grace-row, .grace-labels { display: grid; grid-template-columns: repeat(5, 1fr); }
 .grace-row { margin-top: clamp(24px, 4vh, 48px); }
 .grace-letter, .grace-label {

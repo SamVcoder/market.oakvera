@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Radar } from "@/components/Radar";
 import { CallCard } from "@/components/CallCard";
 import { CallStory, type Story } from "@/components/CallStory";
 import { FillText } from "@/components/FillText";
-import { CountUp } from "@/components/CountUp";
 import { DemoForm } from "@/components/DemoForm";
-import { planFeatures, plans, site } from "@/lib/site";
+import { PlanCards } from "@/components/PlanCards";
+import { plans, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Voice R: voice AI for restaurants",
@@ -80,36 +80,8 @@ export default function VoiceR() {
         <div className="wrap">
           <div className="plans-head reveal">
             <h2 className="h2">Pick your plan.</h2>
-            <p className="lede">Billed monthly.</p>
           </div>
-          <div className="plan-cols" data-reveal>
-            {plans.map((p, pi) => (
-              <div key={p.name} className="plan-col reveal" style={{ "--d": pi, "--c": pi } as CSSProperties}>
-                <h3 className="plan-name">{p.name}</h3>
-                <p className="plan-blurb">{p.blurb}</p>
-                <p className="plan-price">
-                  {p.amount ? <CountUp value={p.amount} prefix="$" /> : p.price}
-                  <span>{p.unit}</span>
-                </p>
-                <a href="#demo" className="btn btn-lime">Book a demo</a>
-                <ul className="plan-list">
-                  {planFeatures.map((f, fi) => {
-                    const on = pi >= f.from;
-                    return (
-                      <li key={f.name} className={on ? undefined : "off"} style={{ "--r": fi } as CSSProperties}>
-                        {on ? <Check size={20} aria-hidden /> : <Minus size={20} aria-hidden />}
-                        <span>
-                          {f.name}
-                          {f.soon && on && <em>Soon</em>}
-                          {!on && <span className="sr-only"> (not included)</span>}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <PlanCards demoHref="#demo" />
         </div>
       </section>
 

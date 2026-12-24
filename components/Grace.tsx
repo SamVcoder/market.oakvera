@@ -14,6 +14,8 @@ export function Grace() {
   return (
     <ScrollScene mode="sticky" id="products" className="grace" steps={{ scale: 5.6, offset: -0.2, max: 4 }}>
       <div className="grace-stage">
+        {/* Dotted downtown skyline behind the letters */}
+        <img className="grace-skyline" src="/brand/skyline-dots.svg" alt="" aria-hidden />
         <div className="wrap">
           <div className="grace-head">
             <p className="eyebrow">The Voice family</p>
@@ -45,6 +47,12 @@ export function Grace() {
               </li>
             ))}
           </ul>
+        </div>
+        {/* Cascading chevrons: there's more below. Fades out as soon as the scene starts moving. */}
+        <div className="grace-more" aria-hidden>
+          <svg viewBox="0 0 24 12"><path d="M3 2l9 8 9-8" /></svg>
+          <svg viewBox="0 0 24 12"><path d="M3 2l9 8 9-8" /></svg>
+          <svg viewBox="0 0 24 12"><path d="M3 2l9 8 9-8" /></svg>
         </div>
       </div>
     </ScrollScene>
