@@ -6,8 +6,8 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "OakVera: intelligence with purpose", template: "%s · OakVera" },
-  description: "OakVera is an AI business solutions company. Our Voice family answers calls and takes orders for restaurants and retail.",
+  title: { default: "OakVera | AI solutions for business", template: "%s · OakVera" },
+  description: "AI voice agents that answer calls and take orders for restaurants and retail, so your team can focus on the people in front of them.",
   openGraph: { siteName: "OakVera", type: "website" },
 };
 

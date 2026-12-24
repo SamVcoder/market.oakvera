@@ -554,15 +554,28 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
 .hero-lockup { position: relative; line-height: 0; margin-bottom: clamp(56px, 7vw, 104px); }
 .hero-lockup > img { display: block; height: clamp(60px, 10vw, 140px); width: auto; }
 /* Home headline steps back a size so the logo reads first */
-.hero-home .display { font-size: clamp(36px, 5.6vw, 80px); }
+.hero-home { padding-top: 0; }
+.hero-home .display { font-size: clamp(30px, 4.2vw, 58px); }
 /* Lime belongs to the logo mark and the main button; the headline echoes the white wordmark instead. */
 .hero-home .display .accent { color: #fff; }
-/* Opening: the logo arrives alone first, then the headline, text and buttons follow. */
+
+/* First screen: logo alone, centred, with a scroll cue at the bottom. */
+.hero-intro { min-height: calc(100svh - 72px); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.hero-intro .hero-lockup { margin-bottom: 0; }
+.scroll-cue { position: absolute; bottom: clamp(24px, 5vh, 48px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--mist-soft); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: opacity 300ms ease, color 200ms ease; }
+.scroll-cue:hover { color: var(--lime); }
+.scroll-cue i { display: block; width: 1px; height: 40px; background: linear-gradient(var(--forest-line), var(--forest-line)); position: relative; overflow: hidden; }
+.scroll-cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--lime); animation: cue 1800ms var(--ease-out) infinite; }
+@keyframes cue { from { transform: translateY(-14px); } to { transform: translateY(40px); } }
+html[data-logo-landed] .scroll-cue { opacity: 0; pointer-events: none; }
+.hero-copy { padding-top: clamp(24px, 6vh, 64px); }
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-home .hero-lockup.rise { animation-duration: 1200ms; animation-delay: 150ms; }
-  .hero-home .rise:not(.hero-lockup) { animation-delay: calc(var(--d, 0) * 120ms + 1100ms); }
-  .hero-home .hero-map { animation: rise 1000ms var(--ease-out) 1500ms both; }
+  .scroll-cue { animation: cue-in 800ms var(--ease-out) 1300ms both; }
+  @keyframes cue-in { from { opacity: 0; } }
 }
+@media (prefers-reduced-motion: reduce) { .scroll-cue i::after { animation: none; } }
 .hero-lockup > .hero-lockup-mark { position: absolute; left: 0; top: 0; }
 .hero-lockup > img { will-change: opacity, transform, filter; }
 /* Home: the header logo waits until the hero lockup has faded, then sweeps in left to right */

@@ -25,20 +25,28 @@ export default function Home() {
     <>
       {/* Hero: the company */}
       <section className="section dark hero hero-home">
-        <div className="wrap hero-center">
+        {/* First screen: only the brand, plus a cue to scroll */}
+        <div className="wrap hero-intro">
           <FlyingLogo />
-          <h1 className="display rise" style={{ "--d": 1 } as CSSProperties}>
+          <a href="#hero-copy" className="scroll-cue" aria-label="Scroll down">
+            <span>Scroll</span>
+            <i aria-hidden />
+          </a>
+        </div>
+        {/* The message flows in as you scroll */}
+        <div id="hero-copy" className="wrap hero-center hero-copy">
+          <h1 className="display reveal" style={{ "--d": 0 } as CSSProperties}>
             Intelligence <span className="accent">with purpose.</span>
           </h1>
-          <p className="lede rise" style={{ "--d": 2 } as CSSProperties}>
+          <p className="lede reveal" style={{ "--d": 1 } as CSSProperties}>
             Practical AI for the front line of business. It answers, takes the order and follows through, every time, so your team can focus on the people in front of them.
           </p>
-          <div className="hero-actions rise" style={{ "--d": 3 } as CSSProperties}>
+          <div className="hero-actions reveal" style={{ "--d": 2 } as CSSProperties}>
             <Link href="#products" className="btn btn-lime">Explore our products <ArrowRight size={18} aria-hidden /></Link>
             <Link href="#contact" className="btn btn-ghost">Talk to us</Link>
           </div>
         </div>
-        <div className="wrap hero-map">
+        <div className="wrap hero-map reveal" style={{ "--d": 3 } as CSSProperties}>
           <WorldMap dots={routes} />
         </div>
       </section>
