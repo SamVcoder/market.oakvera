@@ -162,13 +162,40 @@ section[id] { scroll-margin-top: 72px; }
   border: 1px solid currentColor;
 }
 .nav .tag { color: var(--lime); height: 20px; font-size: 10px; }
-.menu-btn { display: none; background: none; border: 1px solid var(--forest-line); border-radius: var(--radius-sm); width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; color: var(--mist); }
+.menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; color: var(--mist);
+  background: rgba(133, 142, 134, 0.06); border: 1px solid rgba(133, 142, 134, 0.14); border-radius: var(--radius-sm);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out); }
+.menu-btn:hover { background: rgba(133, 142, 134, 0.1); border-color: rgba(182, 245, 66, 0.35); }
+.menu-btn:active { transform: scale(0.96); }
+.menu-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+/* Two lines: long over short (right-aligned). The short one grows on hover; both fold into an X when open. */
+.menu-icon { position: relative; width: 18px; height: 10px; }
+.menu-icon i { position: absolute; right: 0; height: 1.5px; border-radius: 2px; background: currentColor;
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out), top 320ms var(--ease-out), background 200ms ease; }
+.menu-icon i:first-child { top: 0; width: 18px; }
+.menu-icon i:last-child { top: 8.5px; width: 11px; background: var(--lime); }
+.menu-btn:hover .menu-icon i:last-child { width: 18px; }
+.menu-btn[aria-expanded="true"] .menu-icon i { top: 4.25px; width: 18px; }
+.menu-btn[aria-expanded="true"] .menu-icon i:first-child { transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-icon i:last-child { transform: rotate(-45deg); background: currentColor; }
 @media (max-width: 860px) {
   .menu-btn { display: inline-flex; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--pad) 20px; background: var(--forest); border-bottom: 1px solid var(--forest-line); }
   .nav[data-open="true"] { display: flex; }
+  .nav { background: rgba(9, 10, 9, 0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   .nav a { padding: 14px 4px; font-size: 17px; border-bottom: 1px solid var(--forest-line); border-radius: 0; }
   .nav .btn { margin: 16px 0 0; min-height: 48px; border-bottom: 0; border-radius: var(--radius-sm); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .nav[data-open="true"] { animation: nav-in 280ms var(--ease-out); }
+  .nav[data-open="true"] > * { animation: nav-item 420ms var(--ease-out) both; }
+  .nav[data-open="true"] > :nth-child(2) { animation-delay: 40ms; }
+  .nav[data-open="true"] > :nth-child(3) { animation-delay: 80ms; }
+  .nav[data-open="true"] > :nth-child(4) { animation-delay: 120ms; }
+  .nav[data-open="true"] > :nth-child(5) { animation-delay: 160ms; }
+  @keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes nav-item { from { opacity: 0; transform: translateY(-6px); } }
 }
 
 /* ---------- Radar visual (from the deck) ---------- */
@@ -231,6 +258,17 @@ section[id] { scroll-margin-top: 72px; }
 /* ---------- Demo / contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 6vw, 80px); align-items: start; position: relative; z-index: 1; }
 .contact .radar { width: 900px; right: -320px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+/* Home contact block: a short call to action that hands off to /contact */
+.contact-cta-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.contact-cta-inner .lede { max-width: 34ch; }
+.contact-cta-btn { margin-top: 8px; min-height: 52px; padding: 0 28px; }
+.contact-page { min-height: calc(100svh - 72px); }
+/* Home → /contact: the "Contact us" button morphs into the form card */
+::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+::view-transition-image-pair(.morph) { animation-name: via-blur; }
+@keyframes via-blur { 35% { filter: blur(4px); } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 .form-card { border: 1px solid rgba(182, 245, 66, 0.35); border-radius: var(--radius-lg); background: rgba(18, 41, 31, 0.9); padding: clamp(24px, 3vw, 36px); }
 .form-card h3 { color: var(--lime); font-size: 28px; letter-spacing: -0.02em; line-height: 1.15; }
 .field { display: grid; gap: 6px; margin-top: 16px; }

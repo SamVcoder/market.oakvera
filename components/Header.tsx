@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { products } from "@/lib/site";
 import { voiceBrands, type VoiceSlug } from "@/lib/voice";
 
@@ -33,9 +33,8 @@ export function Header({ brand }: { brand: Brand }) {
         { href: `${voice.path}#plans`, label: voice.plansLabel },
       ]
     : [
-        { href: "/#products", label: "Products" },
         ...products.filter((p) => p.href).map((p) => ({ href: p.href!, label: p.name })),
-        { href: "/#contact", label: "Contact" },
+        { href: "/contact", label: "Contact" },
       ];
 
   return (
@@ -74,7 +73,7 @@ export function Header({ brand }: { brand: Brand }) {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          <span className="menu-icon" aria-hidden><i /><i /></span>
         </button>
         <nav id="site-nav" className="nav" data-open={open} aria-label="Main">
           {links.map((l) => (
@@ -82,7 +81,7 @@ export function Header({ brand }: { brand: Brand }) {
               {l.label}
             </Link>
           ))}
-          <Link href={voice ? `${voice.path}#demo` : "/#contact"} className="btn btn-lime" onClick={close}>
+          <Link href={voice ? `${voice.path}/demo` : "/contact"} className="btn btn-lime" onClick={close}>
             Book a demo
           </Link>
         </nav>

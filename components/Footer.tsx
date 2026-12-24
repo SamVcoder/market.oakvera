@@ -30,7 +30,7 @@ export function Footer({ brand }: { brand: "oakvera" | VoiceSlug }) {
               <h4>{voice.name}</h4>
               <ul>
                 <li><Link href={`${voice.path}#plans`}>{voice.plansLabel}</Link></li>
-                <li><Link href={`${voice.path}#demo`}>Book a demo</Link></li>
+                <li><Link href={`${voice.path}/demo`}>Book a demo</Link></li>
               </ul>
             </div>
           ) : (
@@ -61,8 +61,8 @@ export function Footer({ brand }: { brand: "oakvera" | VoiceSlug }) {
               {voice && products.filter((p) => p.href && p.href !== voice.path).map((p) => (
                 <li key={p.name}><Link href={p.href!}>{p.name}</Link></li>
               ))}
-              <li><Link href="/#contact">Contact</Link></li>
-              <li><Link href={voice ? `${voice.path}#demo` : "/#contact"}>Book a demo</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href={voice ? `${voice.path}/demo` : "/contact"}>Book a demo</Link></li>
               {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
             </ul>
           </div>

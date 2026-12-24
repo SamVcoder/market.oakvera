@@ -6,5 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, changeFrequency: "monthly", priority: 1 },
     { url: `${site.url}/voice-r`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/voice-c`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}/contact`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${site.url}/voice-r/demo`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${site.url}/voice-c/demo`, changeFrequency: "yearly", priority: 0.6 },
   ];
 }

@@ -1,13 +1,14 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Radar } from "@/components/Radar";
 import { CallCard } from "@/components/CallCard";
 import { CallStory, type Story } from "@/components/CallStory";
 import { FillText } from "@/components/FillText";
-import { DemoForm } from "@/components/DemoForm";
+import { DemoCta } from "@/components/DemoHandoff";
 import { PlanCards } from "@/components/PlanCards";
-import { plans, site } from "@/lib/site";
+import { plans } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Voice R: voice AI for restaurants",
@@ -55,7 +56,7 @@ export default function VoiceR() {
               AI that answers your restaurant&apos;s phone, takes the order and sends it straight to your kitchen.
             </p>
             <div className="hero-actions rise" style={d(4)}>
-              <a href="#demo" className="btn btn-lime">Book a demo <ArrowRight size={18} aria-hidden /></a>
+              <Link href="/voice-r/demo" className="btn btn-lime">Book a demo <ArrowRight size={18} aria-hidden /></Link>
               <a href="#story" className="btn btn-ghost">See it in action</a>
             </div>
           </div>
@@ -81,27 +82,18 @@ export default function VoiceR() {
           <div className="plans-head reveal">
             <h2 className="h2">Pick your plan.</h2>
           </div>
-          <PlanCards demoHref="#demo" />
+          <PlanCards demoHref="/voice-r/demo" />
         </div>
       </section>
 
       {/* Demo */}
-      <section className="section dark contact" id="demo">
-        <Radar />
-        <div className="wrap contact-grid">
-          <div className="stack-lg reveal">
-            <h2 className="h2">Never miss <span className="accent">another order.</span></h2>
-            <p className="lede">Book a demo and hear Voice R take an order from your own menu.</p>
-            {(site.contact.email || site.contact.phone) && (
-              <div className="person">
-                {site.contact.email && <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
-                {site.contact.phone && <p><a href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}>{site.contact.phone}</a></p>}
-              </div>
-            )}
-          </div>
-          <DemoForm product="voice-r" />
-        </div>
-      </section>
+      <DemoCta
+        id="demo"
+        title={<>Never miss <span className="accent">another order.</span></>}
+        lede="Book a demo and hear Voice R take an order from your own menu."
+        href="/voice-r/demo"
+        label="Book a demo"
+      />
     </>
   );
 }

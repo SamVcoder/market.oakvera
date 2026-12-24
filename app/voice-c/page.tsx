@@ -1,13 +1,14 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Radar } from "@/components/Radar";
 import { CallCard } from "@/components/CallCard";
 import { CallStory, type Story } from "@/components/CallStory";
 import { FillText } from "@/components/FillText";
 import { LaunchPricing } from "@/components/LaunchPricing";
-import { DemoForm } from "@/components/DemoForm";
-import { site, voiceCPricing } from "@/lib/site";
+import { DemoCta } from "@/components/DemoHandoff";
+import { voiceCPricing } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Voice C: voice AI for meat markets, grocery and retail",
@@ -55,7 +56,7 @@ export default function VoiceC() {
               AI that answers your store&apos;s phone, takes the order and sends it straight to your counter.
             </p>
             <div className="hero-actions rise" style={d(4)}>
-              <a href="#demo" className="btn btn-lime">Book a demo <ArrowRight size={18} aria-hidden /></a>
+              <Link href="/voice-c/demo" className="btn btn-lime">Book a demo <ArrowRight size={18} aria-hidden /></Link>
               <a href="#story" className="btn btn-ghost">See it in action</a>
             </div>
           </div>
@@ -82,27 +83,18 @@ export default function VoiceC() {
             <h2 className="h2">Simple pricing.</h2>
             <p className="lede">Lock in launch pricing as a founding customer.</p>
           </div>
-          <LaunchPricing launch={voiceCPricing.launch} standard={voiceCPricing.standard} demoHref="#demo" />
+          <LaunchPricing launch={voiceCPricing.launch} standard={voiceCPricing.standard} demoHref="/voice-c/demo" />
         </div>
       </section>
 
       {/* Demo */}
-      <section className="section dark contact" id="demo">
-        <Radar />
-        <div className="wrap contact-grid">
-          <div className="stack-lg reveal">
-            <h2 className="h2">Never miss <span className="accent">another order.</span></h2>
-            <p className="lede">Book a demo and hear Voice C take an order from your own product list.</p>
-            {(site.contact.email || site.contact.phone) && (
-              <div className="person">
-                {site.contact.email && <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
-                {site.contact.phone && <p><a href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}>{site.contact.phone}</a></p>}
-              </div>
-            )}
-          </div>
-          <DemoForm product="voice-c" />
-        </div>
-      </section>
+      <DemoCta
+        id="demo"
+        title={<>Never miss <span className="accent">another order.</span></>}
+        lede="Book a demo and hear Voice C take an order from your own product list."
+        href="/voice-c/demo"
+        label="Book a demo"
+      />
     </>
   );
 }
