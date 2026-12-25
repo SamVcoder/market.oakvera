@@ -105,6 +105,7 @@ section[id] { scroll-margin-top: 72px; }
   --header-bg: #050505;
   position: sticky; top: 0; z-index: 50;
   background: var(--header-bg);
+  transform: translateZ(0); /* own layer, same colour path as the GRACE stage (Chrome macOS) */
   border-bottom: 1px solid var(--forest-line);
   color: var(--mist);
 }
@@ -628,7 +629,9 @@ body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
 }
 
 .grace { --p: 0; height: 380vh; position: relative; background: var(--forest); }
-.grace-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden; }
+/* translateZ(0): put the whole stage on one GPU layer. Otherwise Chrome on macOS composites only the
+   animated letters' block and colour-manages it differently, leaving a visible band in the dark background. */
+.grace-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden; background: var(--forest); transform: translateZ(0); }
 .grace-head { text-align: center; }
 .grace-skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: center bottom; pointer-events: none; user-select: none; z-index: 0;
   -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 45%, transparent 100%); }
