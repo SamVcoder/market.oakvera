@@ -228,7 +228,7 @@ section[id] { scroll-margin-top: 72px; }
 .call-card {
   display: flex; align-items: center; gap: 16px; padding: 18px 20px;
   border-radius: 16px; border: 1px solid rgba(182, 245, 66, 0.35);
-  background: rgba(18, 41, 31, 0.86); backdrop-filter: blur(8px);
+  background: rgba(18, 41, 31, 0.96);
   max-width: 420px; justify-self: end; width: 100%;
 }
 .call-card .ring { width: 48px; height: 48px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; flex: none; }
@@ -677,8 +677,11 @@ body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
 .grace-cta { position: relative; isolation: isolate; margin-top: 14px; display: inline-flex; align-items: center; gap: 14px;
   padding: 5px 5px 5px 18px; border-radius: var(--radius-sm, 8px); border: 0;
   font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #d4d9d3; text-decoration: none;
-  background: linear-gradient(160deg, rgba(233, 240, 226, 0.14) 0%, rgba(233, 240, 226, 0.04) 45%, rgba(233, 240, 226, 0.08) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  /* Default (Chrome, Firefox): no backdrop-filter, since Chrome smears it across the sticky
+     scene. A near-opaque frosted fill with a sheen stands in for the blur. */
+  background:
+    linear-gradient(160deg, rgba(233, 240, 226, 0.16) 0%, rgba(233, 240, 226, 0.05) 45%, rgba(233, 240, 226, 0.09) 100%),
+    rgba(22, 24, 22, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(233, 240, 226, 0.28),
     inset 0 -1px 0 rgba(233, 240, 226, 0.06),
@@ -690,13 +693,21 @@ body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: transform 200ms var(--ease-out); }
 .grace-cta:hover { color: #eef2ec;
-  background: linear-gradient(160deg, rgba(233, 240, 226, 0.18) 0%, rgba(233, 240, 226, 0.06) 45%, rgba(233, 240, 226, 0.1) 100%);
+  background:
+    linear-gradient(160deg, rgba(233, 240, 226, 0.2) 0%, rgba(233, 240, 226, 0.07) 45%, rgba(233, 240, 226, 0.11) 100%),
+    rgba(22, 24, 22, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(233, 240, 226, 0.34),
     inset 0 -1px 0 rgba(233, 240, 226, 0.08),
     inset 0 0 0 1px rgba(233, 240, 226, 0.14),
     0 10px 30px rgba(0, 0, 0, 0.5), 0 0 28px rgba(182, 245, 66, 0.1); }
 .grace-cta:hover .grace-cta-arrow { transform: translateX(2px); }
+/* Safari only (WebKit renders it cleanly): real see-through glass. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  .grace-cta, .grace-cta:hover { -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  .grace-cta { background: linear-gradient(160deg, rgba(233, 240, 226, 0.14) 0%, rgba(233, 240, 226, 0.04) 45%, rgba(233, 240, 226, 0.08) 100%); }
+  .grace-cta:hover { background: linear-gradient(160deg, rgba(233, 240, 226, 0.18) 0%, rgba(233, 240, 226, 0.06) 45%, rgba(233, 240, 226, 0.1) 100%); }
+}
 .grace-cta:active { transform: scale(0.97); }
 @media (max-width: 900px) {
   /* Phones: one label at a time under the letters (the last one stays) */
