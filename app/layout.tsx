@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "OakVera", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0c1f19" };
+export const viewport: Viewport = { themeColor: "#050505" };
 
 // Header and footer live in each brand's layout: app/(site) for OakVera, app/voice-r for Voice R.
 // suppressHydrationWarning: the Voice R intro script marks <html> before React hydrates.

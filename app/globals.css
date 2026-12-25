@@ -100,10 +100,11 @@ section[id] { scroll-margin-top: 72px; }
 .btn-ink:hover { background: #163327; }
 
 /* ---------- Header ---------- */
+/* Solid bar, no backdrop-filter: Chrome on macOS leaks a sticky header's backdrop blur across the page. */
 .header {
+  --header-bg: #050505;
   position: sticky; top: 0; z-index: 50;
-  background: rgba(12, 31, 25, 0.82);
-  backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--forest-line);
   color: var(--mist);
 }
@@ -164,7 +165,6 @@ section[id] { scroll-margin-top: 72px; }
 .nav .tag { color: var(--lime); height: 20px; font-size: 10px; }
 .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; color: var(--mist);
   background: rgba(133, 142, 134, 0.06); border: 1px solid rgba(133, 142, 134, 0.14); border-radius: var(--radius-sm);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out); }
 .menu-btn:hover { background: rgba(133, 142, 134, 0.1); border-color: rgba(182, 245, 66, 0.35); }
 .menu-btn:active { transform: scale(0.96); }
@@ -183,7 +183,7 @@ section[id] { scroll-margin-top: 72px; }
   .menu-btn { display: inline-flex; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--pad) 20px; background: var(--forest); border-bottom: 1px solid var(--forest-line); }
   .nav[data-open="true"] { display: flex; }
-  .nav { background: rgba(9, 10, 9, 0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .nav { background: #050505; }
   .nav a { padding: 14px 4px; font-size: 17px; border-bottom: 1px solid var(--forest-line); border-radius: 0; }
   .nav .btn { margin: 16px 0 0; min-height: 48px; border-bottom: 0; border-radius: var(--radius-sm); }
 }
@@ -499,9 +499,9 @@ span.rise { display: inline-block; }
    Dark Grey page (one step off black), Smoke Grey tints for alternate
    sections and cards, Smoke Grey text, Cyber Lime for actions and highlights.
    Outfit, like the rest of the site. Never lime text on Smoke Grey. */
-body:has(.vr) { background: #090a09; }
+body:has(.vr) { background: #050505; }
 .vr {
-  --forest: #090a09;                      /* Dark Grey: page */
+  --forest: #050505;                      /* Dark Grey: page */
   --forest-2: #121312;                    /* Smoke Grey 7% on Dark Grey: cards */
   --forest-line: rgba(133, 142, 134, 0.2);
   --cream: #0e0f0e;                       /* Smoke Grey 4% on Dark Grey: alternate sections */
@@ -512,15 +512,15 @@ body:has(.vr) { background: #090a09; }
   --moss: #b6f542;
   --lime: #b6f542; --lime-ink: #090a09;   /* Dark Grey text on lime */
   --radius-lg: 12px; --radius: 12px; --radius-sm: 8px;
-  background: #090a09;
+  background: #050505;
   color: var(--mist);
 }
-.vr .header { background: rgba(9, 10, 9, 0.82); }
+.vr .header { --header-bg: #050505; }
 .vr .nav a:not(.btn):hover, .vr .footer a:hover { color: var(--lime); }
 .vr .btn-lime:hover { background: var(--lime); opacity: 0.9; }
 .vr .call-card { background: rgba(18, 19, 18, 0.92); }
 .vr .form-card { background: #121312; }
-.vr .field input, .vr .field textarea, .vr .field select { background: #090a09; }
+.vr .field input, .vr .field textarea, .vr .field select { background: #050505; }
 .vr .bubble { border-radius: 12px; }
 .vr .bubble.agent { background: rgba(133, 142, 134, 0.1); border-bottom-left-radius: 4px; }
 .vr .bubble.caller { background: #858e86; color: #000; border-bottom-right-radius: 4px; }
@@ -528,7 +528,7 @@ body:has(.vr) { background: #090a09; }
 .vr .plan-list li.off { color: rgba(133, 142, 134, 0.35); }
 
 /* Voice R loading screen: once per session, never blocks clicks. */
-.vr-intro { position: fixed; inset: 0; z-index: 200; background: #090a09; display: grid; place-items: center; pointer-events: none; animation: vr-intro-out 500ms var(--ease-out) 1000ms forwards; }
+.vr-intro { position: fixed; inset: 0; z-index: 200; background: #050505; display: grid; place-items: center; pointer-events: none; animation: vr-intro-out 500ms var(--ease-out) 1000ms forwards; }
 html[data-vr-seen] .vr-intro { display: none; }
 .vr-intro-inner { display: grid; justify-items: center; gap: 26px; }
 .vr-intro-logo { height: 56px; width: auto; animation: vr-logo-in 800ms var(--ease-out) both; }
@@ -543,7 +543,7 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
   .vr-intro { animation-duration: 300ms; animation-delay: 500ms; }
   .vr-intro-logo, .vr-intro-bar i { animation: none; }
 }
-@media (max-width: 860px) { .vr .nav { background: #090a09; } }
+@media (max-width: 860px) { .vr .nav { background: #050505; } }
 /* Voice family cards on the Dark Grey theme: live cards lift off the page */
 .vr .family-card { background: transparent; }
 .vr .family-card .family-letter { color: rgba(133, 142, 134, 0.22); }
@@ -619,6 +619,9 @@ html:not([data-vr-seen]) .vr-intro ~ main .rise { animation-delay: calc(var(--d,
 .intro-in img { display: block; height: clamp(56px, 9vw, 128px); width: auto; }
 .intro-in .intro-mark { position: absolute; left: 0; top: 0; }
 .header .ov-lockup { transition: opacity 600ms ease; }
+/* Header logo: larger so the OAKVERA letters read at a glance */
+.header .ov-lockup img { height: 30px; }
+@media (max-width: 860px) { .header .ov-lockup img { height: 26px; } }
 body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .intro-in { animation: rise 1000ms var(--ease-out) 100ms both; }
@@ -668,18 +671,42 @@ body:has(.logo-intro) .header .ov-lockup { opacity: 0; }
 .grace-name { font-size: 20px; font-weight: 600; margin: 0; color: #858e86; }
 .grace-aud { font-size: 14px; margin: 0; max-width: 20ch; color: rgba(133, 142, 134, 0.8); }
 .grace-soon { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(133, 142, 134, 0.7); }
-.grace-cta { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 600;
-  color: #b6f542; border: 1px solid rgba(182, 245, 66, 0.35); text-decoration: none; transition: border-color 200ms ease, transform 160ms var(--ease-out); }
-.grace-cta:hover { border-color: #b6f542; }
+/* Frosted-glass button with a lime arrow tile. Corners match the menu button (8px).
+   Real glass: translucent fill + backdrop blur, so the skyline dots behind it soften.
+   The rim is drawn with inset highlights, not a border. */
+.grace-cta { position: relative; isolation: isolate; margin-top: 14px; display: inline-flex; align-items: center; gap: 14px;
+  padding: 5px 5px 5px 18px; border-radius: var(--radius-sm, 8px); border: 0;
+  font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #d4d9d3; text-decoration: none;
+  background: linear-gradient(160deg, rgba(233, 240, 226, 0.14) 0%, rgba(233, 240, 226, 0.04) 45%, rgba(233, 240, 226, 0.08) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(233, 240, 226, 0.28),
+    inset 0 -1px 0 rgba(233, 240, 226, 0.06),
+    inset 0 0 0 1px rgba(233, 240, 226, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 200ms ease, background 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
+.grace-cta-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 5px;
+  background: #b6f542; color: #050505;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 200ms var(--ease-out); }
+.grace-cta:hover { color: #eef2ec;
+  background: linear-gradient(160deg, rgba(233, 240, 226, 0.18) 0%, rgba(233, 240, 226, 0.06) 45%, rgba(233, 240, 226, 0.1) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(233, 240, 226, 0.34),
+    inset 0 -1px 0 rgba(233, 240, 226, 0.08),
+    inset 0 0 0 1px rgba(233, 240, 226, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.5), 0 0 28px rgba(182, 245, 66, 0.1); }
+.grace-cta:hover .grace-cta-arrow { transform: translateX(2px); }
 .grace-cta:active { transform: scale(0.97); }
-.grace-cta svg { transition: transform 200ms var(--ease-out); }
-.grace-cta:hover svg { transform: translateX(3px); }
 @media (max-width: 900px) {
   /* Phones: one label at a time under the letters (the last one stays) */
   .grace-labels { display: grid; grid-template-columns: 1fr; }
-  .grace-label { grid-area: 1 / 1; opacity: var(--act); pointer-events: none; }
-  .grace-label.last { opacity: var(--on); }
-  .grace-label.live { opacity: var(--act); }
+  /* Hand-off, not crossfade: the outgoing label is gone before the next appears (no overlapping text). */
+  .grace-label { grid-area: 1 / 1; pointer-events: none;
+    --vis: clamp(0, calc((var(--act) - 0.5) * 2), 1);
+    opacity: var(--vis); transform: translateY(calc((1 - var(--vis)) * 8px)); filter: blur(calc((1 - var(--vis)) * 4px)); }
+  .grace-label.last { --vis: clamp(0, calc((var(--on) - 0.5) * 2), 1); }
+  .grace-label.live { opacity: var(--vis); }
   .grace-name { font-size: 22px; }
   /* only the label in the spotlight takes taps (data-step comes from ScrollScene) */
   .grace[data-step="0"] .grace-label:nth-child(1), .grace[data-step="1"] .grace-label:nth-child(2),

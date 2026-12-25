@@ -39,7 +39,8 @@ export function Grace() {
                 <p className="grace-aud">{p.audience}</p>
                 {p.href ? (
                   <Link href={p.href} className="grace-cta">
-                    <span className="live-dot" aria-hidden />Explore {p.name} <ArrowRight size={15} aria-hidden />
+                    <span>Explore {p.name}</span>
+                    <span className="grace-cta-arrow" aria-hidden><ArrowRight size={16} strokeWidth={2.25} /></span>
                   </Link>
                 ) : (
                   <span className="grace-soon">Coming soon</span>
